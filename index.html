@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheRoofTwin AI | AI-Powered Digital Twins for Smarter Roof Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+:root{
+  /* TheRoofTwin AI  Steel Blue, Slate, Midnight Navy */
+  --blue:#0B3D6B;
+  --blue-light:#1565A8;
+  --blue-dim:#094A82;
+  --blue-dark:#062C50;
+  --blue-deeper:#031828;
+
+  --accent:#3A9BD5;
+  --accent-light:#C8E6F7;
+  --accent-dim:#5BAEE0;
+
+  /* Nav / Footer BG Deep Navy */
+  --nav-bg:#0B3D6B;
+  --footer-bg:#062C50;
+
+  /* Page Backgrounds Slate / Off-White */
+  --bg-white:#F5F9FD;
+  --bg-light:#EAF2FA;
+  --bg-section:#D6E9F5;
+  --bg-card:#F5F9FD;
+
+  --card-border:rgba(11,61,107,0.18);
+  --card-border-strong:rgba(11,61,107,0.38);
+
+  --text-dark:#0A1E30;
+  --text-mid:#1E3A52;
+  --text-muted:#4A6A82;
+  --text-light:#7A9AB0;
+  --white:#FFFFFF;
+
+  --nav-h:72px;
+  --max-w:1200px;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --display:'Sora',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --ease-out:cubic-bezier(0,0,0.2,1);
+}
+
+body{font-family:var(--font);color:var(--text-dark);background:var(--bg-white);overflow-x:hidden;}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg-light);}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px;}
+
+img{display:block;max-width:100%;}
+
+/* ─── NAVBAR ─────────────────────────────────────────── */
+.navbar{
+  position:fixed;top:0;left:0;width:100%;height:var(--nav-h);
+  background:var(--nav-bg);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(255,255,255,0.2);
+  z-index:1000;display:flex;align-items:center;
+  padding:0 clamp(16px,5vw,60px);
+  justify-content:space-between;
+  transition:border-color 0.3s;
+  box-shadow:0 2px 24px rgba(11,61,107,0.3);
+}
+.nav-logo{
+  font-family:var(--display);font-size:18px;font-weight:800;
+  color:var(--white);letter-spacing:-0.3px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;text-decoration:none;flex-shrink:0;
+}
+.nav-logo-icon{
+  width:40px;height:40px;
+  background:rgba(255,255,255,0.2);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,0.15);
+  border:1px solid rgba(255,255,255,0.3);
+}
+.nav-logo-icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1;}
+.nav-logo-text span{font-size:10px;font-family:var(--mono);font-weight:500;color:rgba(255,255,255,0.7);letter-spacing:2px;text-transform:uppercase;margin-top:3px;}
+
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;}
+.nav-links li button{
+  background:none;border:none;
+  color:rgba(255,255,255,0.85);
+  font-size:11px;font-weight:600;
+  padding:8px 14px;border-radius:7px;
+  transition:all 0.22s var(--ease);
+  cursor:pointer;font-family:var(--mono);
+  letter-spacing:0.8px;text-transform:uppercase;
+  position:relative;white-space:nowrap;
+}
+.nav-links li button:hover{color:#fff;background:rgba(255,255,255,0.15);}
+.nav-links li button.active{color:#fff;background:rgba(255,255,255,0.2);}
+.nav-links li button.active::after{
+  content:'';position:absolute;bottom:5px;left:50%;
+  transform:translateX(-50%);width:14px;height:2px;
+  background:var(--white);border-radius:2px;
+}
+
+.nav-right{display:flex;align-items:center;gap:10px;}
+.btn-demo-nav{
+  background:var(--white);
+  color:var(--blue-dark);border:none;padding:9px 20px;border-radius:8px;
+  font-size:11px;font-weight:700;cursor:pointer;
+  transition:all 0.22s;font-family:var(--mono);
+  letter-spacing:0.8px;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+.btn-demo-nav:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,0.25);background:var(--accent-light);}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;flex-shrink:0;}
+.hamburger span{width:22px;height:2px;background:#fff;border-radius:2px;transition:0.3s;display:block;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mobile-nav{
+  display:none;position:fixed;top:var(--nav-h);left:0;width:100%;
+  background:var(--blue-dark);backdrop-filter:blur(20px);
+  padding:12px 20px 20px;flex-direction:column;gap:2px;
+  z-index:999;border-bottom:1px solid rgba(255,255,255,0.1);
+  animation:slideDown 0.25s var(--ease-out);
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.mobile-nav.open{display:flex;}
+.mobile-nav button{
+  background:none;border:none;color:rgba(255,255,255,0.8);
+  font-size:13px;font-weight:600;padding:13px 12px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  cursor:pointer;font-family:var(--mono);text-align:left;
+  text-transform:uppercase;letter-spacing:1px;
+  transition:color 0.2s,background 0.2s;border-radius:6px;
+}
+.mobile-nav button:hover{color:#fff;background:rgba(255,255,255,0.1);}
+.mobile-nav .mob-cta{
+  margin-top:8px;background:var(--white);
+  color:var(--blue-dark);border:none;padding:13px;
+  border-radius:8px;font-weight:700;font-size:12px;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  font-family:var(--mono);
+}
+
+/* ─── PAGE SYSTEM ─────────────────────────────────────── */
+.page{display:none;min-height:100vh;padding-top:var(--nav-h);}
+.page.active{display:block;animation:pgIn 0.35s var(--ease);}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── SECTION COMMONS ─────────────────────────────────── */
+.label-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--blue-dim);margin-bottom:14px;
+}
+.label-tag::before{content:'';width:20px;height:1px;background:var(--blue);}
+.label-tag-white{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10px;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,0.8);margin-bottom:14px;
+}
+.label-tag-white::before{content:'';width:20px;height:1px;background:rgba(255,255,255,0.6);}
+
+.section-h2{
+  font-family:var(--display);font-size:clamp(28px,3.5vw,52px);
+  font-weight:800;line-height:1.1;letter-spacing:-0.8px;
+  margin-bottom:10px;
+}
+.section-h2.blue-txt{color:var(--blue-dark);}
+.section-h2.dark{color:var(--text-dark);}
+.section-h2.white{color:var(--white);}
+
+.section-divider{width:56px;height:3px;margin:16px 0 28px;border-radius:2px;}
+.divider-blue{background:linear-gradient(90deg,var(--blue),transparent);}
+.divider-white{background:linear-gradient(90deg,rgba(255,255,255,0.8),transparent);}
+.divider-center{margin:16px auto 28px;}
+
+.para-dark{color:var(--text-mid);line-height:1.85;font-size:17px;}
+.para-light{color:rgba(255,255,255,0.85);line-height:1.85;font-size:17px;}
+
+.container{max-width:var(--max-w);margin:0 auto;padding:0 clamp(16px,4vw,60px);}
+
+/* ─── BUTTONS ─────────────────────────────────────────── */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+  color:var(--white);padding:13px 28px;border-radius:8px;
+  text-decoration:none;font-weight:700;font-size:12px;
+  letter-spacing:0.8px;text-transform:uppercase;
+  transition:all 0.25s;font-family:var(--mono);border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(11,61,107,0.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(11,61,107,0.5);}
+
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid var(--blue);color:var(--blue-dark);
+  padding:12px 28px;border-radius:8px;text-decoration:none;
+  font-weight:700;font-size:12px;letter-spacing:0.8px;
+  text-transform:uppercase;transition:all 0.25s;
+  font-family:var(--mono);background:none;cursor:pointer;
+}
+.btn-secondary:hover{background:rgba(11,61,107,0.08);border-color:var(--blue-dim);}
+
+.btn-white{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--white);color:var(--blue-dark);
+  padding:12px 28px;border-radius:8px;
+  font-weight:700;font-size:12px;letter-spacing:0.8px;
+  text-transform:uppercase;transition:all 0.25s;
+  font-family:var(--mono);border:none;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,0.12);
+}
+.btn-white:hover{transform:translateY(-2px);background:var(--accent-light);box-shadow:0 8px 28px rgba(0,0,0,0.2);}
+
+/* ─── STATUS BADGES ─────────────────────────────── */
+.risk-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;border-radius:20px;
+  font-size:10px;font-weight:700;font-family:var(--mono);letter-spacing:0.5px;
+}
+.risk-blue{background:rgba(11,61,107,0.1);color:var(--blue-dim);border:1px solid rgba(11,61,107,0.28);}
+.risk-light{background:rgba(200,230,247,0.5);color:var(--blue-dark);border:1px solid rgba(11,61,107,0.25);}
+.risk-green{background:rgba(16,185,129,0.1);color:#059669;border:1px solid rgba(16,185,129,0.25);}
+.risk-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+
+/* ─── HERO ─────────────────────────────────────────────── */
+.hero{
+  background:linear-gradient(140deg,#EAF2FA 0%,#D6E9F5 40%,#C8E6F7 100%);
+  padding:clamp(60px,10vw,100px) 0 clamp(50px,8vw,80px);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(11,61,107,0.12) 0%,transparent 70%);
+}
+.hero-inner{
+  max-width:var(--max-w);margin:0 auto;
+  padding:0 clamp(16px,4vw,60px);
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);
+  align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(11,61,107,0.12);border:1px solid rgba(11,61,107,0.3);
+  border-radius:30px;padding:6px 16px;
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  color:var(--blue-dim);letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:22px;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+h1{
+  font-family:var(--display);font-size:clamp(34px,5vw,64px);
+  font-weight:800;line-height:1.06;letter-spacing:-1.5px;color:var(--text-dark);
+  margin-bottom:6px;
+}
+h1 .blue{color:var(--blue);}
+h1 .dark-blue{color:var(--blue-dark);}
+.hero-rule{width:48px;height:3px;background:linear-gradient(90deg,var(--blue),var(--blue-light));border-radius:2px;margin:20px 0;}
+.hero-body{font-size:17px;color:var(--text-mid);line-height:1.8;margin-bottom:28px;max-width:540px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+
+.hero-mini-stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+.hero-mini-card{
+  background:rgba(255,255,255,0.8);
+  border:1px solid rgba(11,61,107,0.2);
+  border-radius:12px;padding:14px 18px;min-width:140px;
+  backdrop-filter:blur(8px);
+}
+.hero-mini-card strong{
+  display:block;font-family:var(--display);
+  font-size:22px;font-weight:800;color:var(--blue-dark);
+}
+.hero-mini-card span{font-size:11px;color:var(--text-muted);font-family:var(--mono);}
+
+/* DASHBOARD CARD */
+.score-card{
+  background:#fff;border-radius:18px;
+  border:1px solid rgba(11,61,107,0.18);
+  padding:24px;box-shadow:0 8px 40px rgba(11,61,107,0.12);
+}
+.score-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
+.score-card-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px;}
+.dashboard-title{font-family:var(--display);font-size:17px;font-weight:700;color:var(--text-dark);}
+.live-dot-wrap{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;font-weight:700;color:var(--blue);letter-spacing:1.5px;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pulse 1.5s infinite;}
+.score-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(11,61,107,0.08);}
+.score-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;font-weight:700;flex-shrink:0;}
+.score-icon.blue-bg{background:rgba(11,61,107,0.12);color:var(--blue-dim);}
+.score-icon.light-bg{background:rgba(200,230,247,0.4);color:var(--blue-dark);}
+.score-icon.green-bg{background:rgba(16,185,129,0.1);color:#059669;}
+.score-lbl{flex:1;font-size:12px;color:var(--text-muted);}
+.score-val{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text-dark);}
+.score-big{display:flex;align-items:center;gap:16px;margin-top:18px;padding:16px;background:linear-gradient(135deg,rgba(11,61,107,0.08),rgba(200,230,247,0.25));border-radius:12px;border:1px solid rgba(11,61,107,0.15);}
+.score-big-num{font-family:var(--display);font-size:48px;font-weight:800;color:var(--blue);line-height:1;}
+.score-big-info .label{font-size:13px;font-weight:700;color:var(--text-dark);}
+.score-big-info .sub{font-size:11px;color:var(--text-muted);margin-top:3px;font-family:var(--mono);}
+
+/* ─── STATS STRIP ─────────────────────────────────────── */
+.section-blue{
+  background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue-deeper) 100%);
+  padding:clamp(60px,8vw,96px) 0;
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;
+}
+.stat-card{
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);
+  border-radius:16px;padding:clamp(20px,3vw,30px);
+  text-align:center;transition:transform 0.25s,border-color 0.25s;
+}
+.stat-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.3);}
+.stat-num{font-family:var(--display);font-size:clamp(32px,4vw,48px);font-weight:800;color:#fff;margin-bottom:10px;}
+.stat-lbl{font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;}
+
+/* ─── PLATFORM SECTION ─────────────────────────────────── */
+.platform-section{background:var(--bg-white);padding:clamp(60px,8vw,96px) 0;}
+.platform-sub{max-width:760px;margin-bottom:44px;color:var(--text-mid);}
+.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.platform-card{
+  background:#fff;border:1px solid rgba(11,61,107,0.15);
+  border-radius:18px;overflow:hidden;
+  transition:border-color 0.3s,box-shadow 0.3s,transform 0.3s;
+  box-shadow:0 2px 12px rgba(11,61,107,0.06);
+}
+.platform-card:hover{border-color:rgba(11,61,107,0.35);box-shadow:0 12px 40px rgba(11,61,107,0.12);transform:translateY(-3px);}
+.platform-img-wrap{width:100%;height:180px;overflow:hidden;background:linear-gradient(135deg,var(--bg-light),var(--bg-section));}
+.platform-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s;}
+.platform-card:hover .platform-img-wrap img{transform:scale(1.04);}
+.platform-card .inner{padding:22px;}
+.element-badge{
+  display:inline-block;font-family:var(--mono);font-size:9px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);
+  background:rgba(11,61,107,0.08);padding:4px 10px;border-radius:6px;margin-bottom:12px;
+}
+.platform-card h3{font-family:var(--display);font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:10px;line-height:1.35;}
+.platform-card p{font-size:13.5px;color:var(--text-muted);line-height:1.7;margin-bottom:14px;}
+.more-text{font-size:13px;color:var(--text-mid);line-height:1.7;display:none;margin-bottom:14px;border-top:1px solid rgba(11,61,107,0.08);padding-top:12px;}
+.platform-card.open .more-text{display:block;}
+.expand-btn{
+  background:none;border:1px solid rgba(11,61,107,0.25);
+  color:var(--blue-dim);font-size:11px;font-weight:700;
+  padding:7px 16px;border-radius:6px;cursor:pointer;
+  font-family:var(--mono);letter-spacing:0.8px;text-transform:uppercase;
+  transition:all 0.2s;
+}
+.expand-btn:hover{background:rgba(11,61,107,0.08);}
+
+/* ─── PROCESS SECTION ─────────────────────────────────── */
+.process-section{
+  background:linear-gradient(140deg,var(--bg-light) 0%,var(--bg-section) 100%);
+  padding:clamp(60px,8vw,96px) 0;
+}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px;}
+.process-step{
+  background:#fff;border:1px solid rgba(11,61,107,0.15);
+  border-radius:16px;padding:28px 22px;
+  position:relative;transition:box-shadow 0.3s,transform 0.3s;
+}
+.process-step:hover{box-shadow:0 12px 36px rgba(11,61,107,0.1);transform:translateY(-3px);}
+.step-num{
+  font-family:var(--display);font-size:40px;font-weight:800;
+  color:rgba(11,61,107,0.12);margin-bottom:14px;line-height:1;
+}
+.step-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;box-shadow:0 4px 14px rgba(11,61,107,0.3);
+}
+.step-icon svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.process-step h4{font-family:var(--display);font-size:15px;font-weight:700;color:var(--text-dark);margin-bottom:8px;}
+.process-step p{font-size:13px;color:var(--text-muted);line-height:1.7;}
+
+/* ─── ABOUT ─────────────────────────────────────────────── */
+.about-section{background:var(--bg-white);padding:clamp(60px,8vw,96px) 0;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:start;}
+.about-img-block{border-radius:18px;overflow:hidden;box-shadow:0 8px 40px rgba(11,61,107,0.12);}
+.about-img-block img{width:100%;height:380px;object-fit:cover;}
+.about-content h2{font-family:var(--display);font-size:clamp(26px,3vw,42px);font-weight:800;line-height:1.15;letter-spacing:-0.5px;color:var(--text-dark);margin-bottom:12px;}
+.about-content p{font-size:16px;color:var(--text-mid);line-height:1.85;margin-bottom:16px;}
+.about-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;}
+.about-pill{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  background:rgba(11,61,107,0.08);color:var(--blue-dim);
+  padding:6px 14px;border-radius:20px;border:1px solid rgba(11,61,107,0.2);
+}
+
+/* ─── FAQ ─────────────────────────────────────────────── */
+.faq-section{
+  background:linear-gradient(140deg,var(--bg-light),var(--bg-section));
+  padding:clamp(60px,8vw,96px) 0;
+}
+.faq-wrap{max-width:800px;margin:40px auto 0;}
+.faq-item{
+  background:#fff;border:1px solid rgba(11,61,107,0.14);
+  border-radius:14px;margin-bottom:10px;overflow:hidden;
+  transition:box-shadow 0.25s;
+}
+.faq-item:hover{box-shadow:0 4px 20px rgba(11,61,107,0.08);}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 22px;cursor:pointer;
+  font-weight:700;font-size:15px;color:var(--text-dark);
+}
+.faq-q .faq-arr{
+  width:28px;height:28px;border-radius:8px;
+  background:rgba(11,61,107,0.08);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform 0.3s,background 0.2s;flex-shrink:0;font-size:13px;
+}
+.faq-item.open .faq-arr{transform:rotate(180deg);background:var(--blue);color:#fff;}
+.faq-a{
+  display:none;padding:0 22px 20px;
+  font-size:14px;color:var(--text-mid);line-height:1.8;
+  border-top:1px solid rgba(11,61,107,0.06);
+}
+.faq-item.open .faq-a{display:block;padding-top:14px;}
+
+/* ─── MARKET ─────────────────────────────────────────── */
+.market-section{background:var(--bg-white);padding:clamp(60px,8vw,96px) 0;}
+.market-intro{max-width:760px;margin-bottom:52px;color:var(--text-mid);}
+.market-chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.chart-block{
+  background:#fff;border:1px solid rgba(11,61,107,0.14);
+  border-radius:18px;padding:28px;
+  box-shadow:0 2px 12px rgba(11,61,107,0.06);
+}
+.chart-title{
+  font-family:var(--display);font-size:15px;font-weight:700;
+  color:var(--text-dark);margin-bottom:20px;
+}
+.chart-wrap{height:260px;position:relative;}
+
+/* ─── PRICING ─────────────────────────────────────────── */
+.pricing-section{
+  background:linear-gradient(140deg,var(--bg-light),var(--bg-section));
+  padding:clamp(60px,8vw,96px) 0;
+}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;}
+.price-card{
+  background:#fff;border:2px solid rgba(11,61,107,0.14);
+  border-radius:20px;padding:36px 30px;
+  transition:border-color 0.3s,transform 0.3s,box-shadow 0.3s;
+  position:relative;
+}
+.price-card:hover{transform:translateY(-5px);box-shadow:0 16px 44px rgba(11,61,107,0.12);}
+.price-card.featured{border-color:var(--blue);box-shadow:0 8px 36px rgba(11,61,107,0.2);}
+.price-feat-badge{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--blue);color:#fff;
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;
+  padding:4px 16px;border-radius:20px;white-space:nowrap;
+  text-transform:uppercase;
+}
+.price-plan{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:10px;}
+.price-num{font-family:var(--display);font-size:44px;font-weight:800;color:var(--blue-dark);line-height:1;margin-bottom:6px;}
+.price-num sub{font-size:16px;vertical-align:middle;font-weight:600;}
+.price-desc{font-size:13px;color:var(--text-muted);margin-bottom:24px;line-height:1.6;}
+.price-features{list-style:none;margin-bottom:28px;}
+.price-features li{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:13px;color:var(--text-mid);padding:6px 0;
+  border-bottom:1px solid rgba(11,61,107,0.06);
+}
+.price-features li:last-child{border:none;}
+.price-check{color:var(--blue);font-size:11px;margin-top:1px;flex-shrink:0;}
+
+/* ─── CONTACT ─────────────────────────────────────────── */
+.contact-section{background:var(--bg-white);padding:clamp(60px,8vw,96px) 0;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);}
+.contact-info h2{font-family:var(--display);font-size:clamp(26px,3vw,42px);font-weight:800;line-height:1.15;color:var(--text-dark);margin-bottom:16px;}
+.contact-info p{font-size:16px;color:var(--text-mid);line-height:1.85;margin-bottom:24px;}
+.contact-details{display:flex;flex-direction:column;gap:14px;}
+.contact-detail{display:flex;align-items:center;gap:14px;}
+.contact-icon{
+  width:42px;height:42px;border-radius:10px;flex-shrink:0;
+  background:rgba(11,61,107,0.1);color:var(--blue);
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.contact-detail-text strong{display:block;font-weight:700;color:var(--text-dark);font-size:14px;}
+.contact-detail-text span{font-size:13px;color:var(--text-muted);}
+.contact-form{background:#fff;border:1px solid rgba(11,61,107,0.14);border-radius:20px;padding:36px;box-shadow:0 4px 24px rgba(11,61,107,0.08);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:12px 14px;
+  border:1.5px solid rgba(11,61,107,0.2);border-radius:10px;
+  font-family:var(--font);font-size:14px;color:var(--text-dark);
+  background:var(--bg-white);transition:border-color 0.2s;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue);}
+.form-group textarea{height:110px;resize:vertical;}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+footer{
+  background:var(--footer-bg);
+  padding:clamp(50px,6vw,80px) 0 0;
+  margin-top:0;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;
+  gap:48px;margin-bottom:48px;
+}
+.footer-brand-name{
+  font-family:var(--display);font-size:22px;font-weight:800;
+  color:#fff;margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.footer-brand-logo{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;
+}
+.footer-brand-logo svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.footer-tagline{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:24px;}
+.footer-badges{display:flex;gap:8px;flex-wrap:wrap;}
+.footer-badge{
+  font-family:var(--mono);font-size:9px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);
+  padding:5px 12px;border-radius:16px;
+}
+.footer-col-title{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);margin-bottom:16px;
+}
+.footer-col{display:flex;flex-direction:column;gap:8px;}
+.footer-col a{font-size:13.5px;color:rgba(255,255,255,0.7);text-decoration:none;transition:color 0.2s;cursor:pointer;}
+.footer-col a:hover{color:#fff;}
+.footer-bottom-bar{
+  border-top:1px solid rgba(255,255,255,0.1);
+  padding:20px clamp(16px,4vw,60px);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.footer-bottom-bar p{font-size:12px;color:rgba(255,255,255,0.45);font-family:var(--mono);}
+.footer-bottom-bar span{color:rgba(255,255,255,0.7);}
+.footer-bottom-links{display:flex;gap:20px;}
+.footer-bottom-links a{font-size:12px;color:rgba(255,255,255,0.45);text-decoration:none;font-family:var(--mono);transition:color 0.2s;cursor:pointer;}
+.footer-bottom-links a:hover{color:rgba(255,255,255,0.7);}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media(max-width:900px){
+  .nav-links,.nav-right .btn-demo-nav{display:none;}
+  .hamburger{display:flex;}
+  .hero-inner{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .platform-grid{grid-template-columns:repeat(2,1fr);}
+  .process-steps{grid-template-columns:repeat(2,1fr);}
+  .about-grid{grid-template-columns:1fr;}
+  .market-chart-grid{grid-template-columns:1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:560px){
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  .platform-grid{grid-template-columns:1fr;}
+  .process-steps{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .hero-mini-stats{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════ -->
+<nav class="navbar">
+  <a class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-text">
+      TheRoofTwin AI
+      <span>Digital Twins · Smarter Roofs</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><button id="nav-home" class="active" onclick="showPage('home')">Home</button></li>
+    <li><button id="nav-platform" onclick="showPage('platform')">Platform</button></li>
+    <li><button id="nav-process" onclick="showPage('process')">How It Works</button></li>
+    <li><button id="nav-about" onclick="showPage('about')">About</button></li>
+    <li><button id="nav-market" onclick="showPage('market')">Market</button></li>
+    <li><button id="nav-pricing" onclick="showPage('pricing')">Pricing</button></li>
+    <li><button id="nav-faq" onclick="showPage('faq')">FAQ</button></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="btn-demo-nav" onclick="showPage('contact')">Book a Demo →</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <button onclick="showPage('home');closeMobile()">Home</button>
+  <button onclick="showPage('platform');closeMobile()">Platform</button>
+  <button onclick="showPage('process');closeMobile()">How It Works</button>
+  <button onclick="showPage('about');closeMobile()">About</button>
+  <button onclick="showPage('market');closeMobile()">Market</button>
+  <button onclick="showPage('pricing');closeMobile()">Pricing</button>
+  <button onclick="showPage('faq');closeMobile()">FAQ</button>
+  <button onclick="showPage('contact');closeMobile()">Contact</button>
+  <button class="mob-cta" onclick="showPage('contact');closeMobile()">Book a Demo →</button>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE : HOME
+═══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          UK's First AI-Powered Roof Digital Twin Platform
+        </div>
+        <h1>
+          Predict. <span class="blue">Protect.</span><br>
+          <span class="dark-blue">Certify Every Roof.</span>
+        </h1>
+        <div class="hero-rule"></div>
+        <p class="hero-body">
+          TheRoofTwin AI creates high-fidelity Digital Twins of roof envelopes  combining thermal analytics, photogrammetry and AI reasoning to detect hidden failures before they become leaks. The only platform built for the UK Building Safety Act 2022, delivering the "Golden Thread" your properties legally require.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('contact')">Book a Platform Demo</button>
+          <button class="btn-secondary" onclick="showPage('platform')">Explore Platform</button>
+        </div>
+        
+      </div>
+
+      <!-- DASHBOARD CARD -->
+      <div>
+        <div class="score-card">
+          <div class="score-card-top">
+            <div>
+              <div class="score-card-label">TheRoofTwin AI · Live Engine</div>
+              <h3 class="dashboard-title">Roof Intelligence Dashboard</h3>
+            </div>
+            <div class="live-dot-wrap"><span class="live-dot"></span>LIVE</div>
+          </div>
+          <div class="score-row">
+            <div class="score-icon blue-bg">RH</div>
+            <span class="score-lbl">Roof Health Score</span>
+            <span class="score-val">92% Good ↑4.2%</span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon green-bg">RS</div>
+            <span class="score-lbl">Risk Score</span>
+            <span class="score-val">18 · Low ↓11pts</span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon light-bg">RL</div>
+            <span class="score-lbl">Remaining Life</span>
+            <span class="score-val">12.4 Years</span>
+          </div>
+          <div class="score-row">
+            <div class="score-icon blue-bg">DD</div>
+            <span class="score-lbl">Defects Detected</span>
+            <span class="score-val">15 Flagged ↓23%</span>
+          </div>
+          <div class="score-big">
+            <div class="score-big-num">£24<span style="font-size:24px;">K</span></div>
+            <div class="score-big-info">
+              <div class="label">Maintenance Savings Forecast</div>
+              <div class="sub">Predictive Engine · AI Governed · -18% Energy Impact</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <section class="section-blue">
+    <div class="container">
+      <div class="label-tag-white">The UK Roofing Crisis</div>
+      <h2 class="section-h2 white">UK Buildings Are Leaking Billions Through<br>Reactive, Fail-Then-Fix Maintenance.</h2>
+      <div class="section-divider divider-white"></div>
+      <p class="para-light" style="max-width:760px;">
+        The UK's aging building stock  managing over 4 million social housing units  relies on subjective, manual, and dangerous inspection methods. With the Building Safety Act 2022 creating legal mandates for digital records, the industry's historic reliance on undocumented inspections has transformed from a simple efficiency issue into a major legal liability. TheRoofTwin AI is the structural intelligence platform that turns roof data into actionable digital assets.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num">£5B</div>
+          <div class="stat-lbl">Annual "callback" crisis in UK construction  repairs that fail within 12–24 months due to missed root causes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">70%</div>
+          <div class="stat-lbl">Cost reduction vs traditional scaffolding-based manual surveys  democratising building safety for all providers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4M+</div>
+          <div class="stat-lbl">Social housing units legally obligated under BSA 2022 to maintain an auditable "Golden Thread" digital record</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">5:1</div>
+          <div class="stat-lbl">ROI delivered by identifying structural risks years before they manifest as leaks and secondary internal damage</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM PREVIEW -->
+  <section class="platform-section">
+    <div class="container">
+      <div class="label-tag">Core Intelligence Modules</div>
+      <h2 class="section-h2 dark">Five Modules. One Complete AI Roof<br>Digital Twin Platform.</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark platform-sub">
+        TheRoofTwin AI combines Multi-Modal Inspection, Predictive Repair Intelligence, Workmanship Certification, Golden Thread Compliance, and Climate-Adaptive Risk Scoring into one unified SaaS platform  no scaffolding, real-time, scientifically defensible.
+      </p>
+
+      <div class="platform-grid">
+
+        <!-- CARD 1 -->
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop&q=80" alt="Digital Twin Roof Mapping">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 01</div>
+            <h3>Multi-Modal Digital Twin Creation</h3>
+            <p>Ingests visual and thermal data from drones or smartphones to construct a geo-referenced 3D Digital Twin of every roof  millimetre-accurate tracking of degradation over time.</p>
+            <div class="more-text">
+              The platform uses advanced photogrammetry and CNN-based segmentation to map every element  from tiles and slates to complex junctions like chimney flashings and valley gutters  into a structured 3D coordinate system. Every inspection adds to a living asset record across its 30-year lifecycle, satisfying the Building Safety Act "Golden Thread" requirement automatically.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&auto=format&fit=crop&q=80" alt="Thermal Inspection AI">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 02</div>
+            <h3>Cross-Modal Contradiction Detection</h3>
+            <p>Reconciles visual RGB imagery with thermal signatures to identify latent moisture trapped under membranes  the hidden defects that lead to catastrophic structural failures.</p>
+            <div class="more-text">
+              The engine compares visual imagery (where a roof may look "perfect") with thermal signatures (which reveal hidden moisture saturation). By identifying these latent failures, TheRoofTwin AI prevents the "false negative" scenarios that lead to catastrophic internal property damage and insurance disputes. Demonstrated 94% accuracy in sub-surface moisture detection.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="https://images.unsplash.com/photo-1580974852861-c381510bc98a?w=600&auto=format&fit=crop&q=80" alt="Predictive Maintenance AI">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 03</div>
+            <h3>Predictive Repair Recurrence (PRR) Intelligence</h3>
+            <p>Forecasts probability of repair failure using historical callback data, local environmental stressors (wind/rain/UV), and material age  enabling risk-based maintenance scheduling.</p>
+            <div class="more-text">
+              The PRR engine correlates material age with localized environmental stressors to forecast exactly when and where a previous repair is likely to fail again. This enables housing associations to move from a fixed-interval maintenance schedule to a risk-based model, optimising capital expenditure and preventing costly "repair-on-repair" cycles that plague the industry.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&auto=format&fit=crop&q=80" alt="Workmanship Certification">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 04</div>
+            <h3>Automated Workmanship Certification</h3>
+            <p>Generates the industry's first digital Pass/Fail certification for roofing details  grading contractor performance against British Standards (BS 5534) without a surveyor on-site.</p>
+            <div class="more-text">
+              Every critical junction of a newly repaired or installed roof is graded against UK building standards. This provides a digital "birth certificate" for the roof, offering landlords an auditable trail of workmanship integrity. Contractors can prove the quality of their work, significantly reducing callback disputes and eliminating the £5 billion annual quality crisis in UK construction.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=600&auto=format&fit=crop&q=80" alt="Golden Thread Compliance">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 05</div>
+            <h3>Golden Thread & Climate Risk Scoring</h3>
+            <p>Serves as the immutable digital record required by the Building Safety Regulator (BSR)  tracking every intervention with climate-adaptive risk adjustment from live UK weather data.</p>
+            <div class="more-text">
+              The platform integrates real-time UK weather data to adjust the "Health Score" of assets. Severe storms or prolonged heatwaves automatically elevate risk priority for specific material types, triggering proactive inspections before secondary damage occurs. All data is stored in a GDPR-compliant immutable ledger accessible to "Accountable Persons" throughout the building's lifecycle.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <!-- CARD 6 -->
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&auto=format&fit=crop&q=80" alt="B2B Integration API">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Module 06</div>
+            <h3>B2B Integration API & Insurance Module</h3>
+            <p>Seamlessly feeds roof health data into Housing Management Systems and Insurance claim portals  automating damage verification and accelerating claim cycles from weeks to hours.</p>
+            <div class="more-text">
+              Through API and SDK licensing, third-party software providers can embed TheRoofTwin's diagnostic logic and health scores into their own ecosystems. The Insurance Claim Module provides high-fidelity "Pre-vs-Post" storm evidence, allowing insurers to automate damage verification. The "Asset Health Score" metric is designed to become the standard risk metric across UK property insurance.
+            </div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- end home -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : PLATFORM
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-platform">
+  <section class="platform-section" style="padding-top:clamp(60px,8vw,96px);">
+    <div class="container">
+      <div class="label-tag">Full Platform Detail</div>
+      <h2 class="section-h2 dark">The Only Platform That "Reasons" About<br>Structural Risk  Not Just Tags Defects.</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:760px;margin-bottom:44px;">
+        Unlike generic drone surveying tools, TheRoofTwin AI employs a proprietary "architectural logic" engine that understands the complex geometric relationships between flashings, valleys, and penetrations  moving beyond simple object detection to architectural-level diagnostics.
+      </p>
+
+      <div class="platform-grid">
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop&q=80" alt="3D Photogrammetry">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Core Tech 01</div>
+            <h3>Detail-Level Geometric Reasoning Engine</h3>
+            <p>Uses hybrid CNN and Transformer architectures to assess critical details statistically most likely to fail  lead-work seams, parapet wall abutments, flashing proximity.</p>
+            <div class="more-text">Patent-protected "architectural reasoning" logic maps defect severity to specific roofing coordinates. It doesn't just see a crack  it understands the relationship between that crack and surrounding geometry (proximity to drainage outlet or structural penetration), explaining why a specific detail poses a structural risk.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&auto=format&fit=crop&q=80" alt="Edge AI Processing">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Core Tech 02</div>
+            <h3>Edge AI & Offline-First Capture</h3>
+            <p>High-fidelity photogrammetry and initial defect screening performed locally on standard hardware  no cloud dependency during the survey, even in rural low-connectivity environments.</p>
+            <div class="more-text">Designed as an "offline-first, cloud-synced" platform, field surveyors capture data in low-connectivity environments (rural estates, steel-frame warehouses). Once synced, data is stored in a GDPR-compliant immutable ledger. All property data is encrypted at source using AES-256, ensuring ISO/IEC 27001 institutional-grade security.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&auto=format&fit=crop&q=80" alt="Asset Health Score">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Core Tech 03</div>
+            <h3>Proprietary UK Defect Dataset & PRR Algorithm</h3>
+            <p>Trained on UK-specific failure modes, callback data, and weather stressors  creating a predictive model that global generic AI tools cannot replicate.</p>
+            <div class="more-text">The PRR algorithm forecasts repair failure probability through a three-way correlation: historical "callback" data, local environmental stress (wind/rain/UV), and material age. The patent-protected weighted scoring system allows housing associations to move from reactive to risk-based maintenance. The model learns from every inspection, continuously refining accuracy.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&auto=format&fit=crop&q=80" alt="Compliance Dashboard">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Core Tech 04</div>
+            <h3>Golden Thread Safety Ledger</h3>
+            <p>Immutable, auditable digital record of all roof interventions, inspections, and material specifications  fully aligned with Building Safety Alliance 2025 guidance.</p>
+            <div class="more-text">Designed specifically for the UK regulatory landscape, TheRoofTwin AI serves as the primary vehicle for the "Golden Thread" of information  a mandatory requirement under the Building Safety Act 2022 for Higher-Risk Buildings. Data export formats are aligned with BSR standards, ensuring "Accountable Persons" have the single source of truth required by law.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?w=600&auto=format&fit=crop&q=80" alt="Solar Ready Diagnostics">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Core Tech 05</div>
+            <h3>Solar-Ready & Net Zero Diagnostics</h3>
+            <p>Quantifies heat loss through the roof envelope and verifies retrofit insulation performance  directly supporting EPC "C" rating targets and UK 2050 Net Zero goals.</p>
+            <div class="more-text">The thermal-visual reconciliation module provides landlords with data needed to secure EPC "C" ratings or higher. Solar-Ready Diagnostics assess a roof's structural capacity and thermal profile for retrofitting solar arrays. Retrofit Verification ensures newly installed insulation meets specified thermal performance, preventing "performance gaps" in green retrofitting projects.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+
+        <div class="platform-card">
+          <div class="platform-img-wrap">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=80" alt="Predictive Maintenance Dashboard">
+          </div>
+          <div class="inner">
+            <div class="element-badge">Core Tech 06</div>
+            <h3>Predictive Maintenance Dashboard</h3>
+            <p>A single asset manager can monitor thousands of roofs from a central dashboard  zone-level failure probability, maintenance prioritisation, and high-confidence risk alerts.</p>
+            <div class="more-text">The B2B interface visualises "Asset Health Scores" and prioritises maintenance based on failure probability and environmental stress. Converts thousands of high-resolution images into a single, machine-readable "Asset Health Score." API-first design allows silent scaling across massive property portfolios without proprietary hardware bottlenecks.</div>
+            <button class="expand-btn" onclick="toggleCard(this)">Learn More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end platform -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : PROCESS
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-process">
+  <section class="process-section" style="padding-top:clamp(60px,8vw,96px);">
+    <div class="container">
+      <div class="label-tag">How It Works</div>
+      <h2 class="section-h2 dark">From Drone Flight to Digital<br>Compliance in Four Steps.</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:760px;margin-bottom:0;">
+        TheRoofTwin AI's intelligent pipeline transforms raw drone imagery and thermal data into a scientifically defensible structural safety report  delivering a Pass/Fail certification and Golden Thread update within 2 hours of data upload.
+      </p>
+
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-num">01</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 1114 0"/><path d="M12 5V3M12 21v-2"/></svg>
+          </div>
+          <h4>Multi-Modal Data Capture</h4>
+          <p>Field surveyors or enterprise drones capture high-resolution visual RGB and radiometric thermal imagery across the entire roof envelope. Edge AI processes data on-site without cloud dependency  ideal for rural estates and steel-frame buildings with poor connectivity.</p>
+        </div>
+
+        <div class="process-step">
+          <div class="step-num">02</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h4>3D Digital Twin Construction</h4>
+          <p>Advanced photogrammetry converts 2D aerial imagery into a geo-referenced 3D Digital Twin via RealityCapture and OpenDroneMap APIs. Every element  flashings, valleys, penetrations  is mapped into a structured coordinate system with millimetre accuracy.</p>
+        </div>
+
+        <div class="process-step">
+          <div class="step-num">03</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h4>AI Reasoning & Contradiction Detection</h4>
+          <p>The proprietary reasoning engine cross-references visual defects with thermal anomalies using Transformer architectures  identifying latent moisture under membranes the human eye cannot see. The PRR algorithm forecasts repair recurrence probability and prioritises risk zones.</p>
+        </div>
+
+        <div class="process-step">
+          <div class="step-num">04</div>
+          <div class="step-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          </div>
+          <h4>Pass/Fail Certification & Golden Thread Update</h4>
+          <p>Every critical junction is graded against British Standards (BS 5534). A digital Pass/Fail certificate is generated within 2 hours of data upload. The Golden Thread ledger is updated automatically  giving "Accountable Persons" a legally defensible audit trail without administrative burden.</p>
+        </div>
+      </div>
+
+      <!-- TECH STACK SECTION -->
+      <div style="margin-top:64px;">
+        <div class="label-tag">Technology Infrastructure</div>
+        <h2 class="section-h2 dark" style="font-size:clamp(24px,2.5vw,38px);margin-bottom:28px;">Production-Grade Cloud & AI Stack</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
+          <div style="background:#fff;border:1px solid rgba(11,61,107,0.14);border-radius:14px;padding:22px;">
+            <div style="font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:10px;">Cloud Infrastructure</div>
+            <div style="font-size:13px;color:var(--text-mid);line-height:1.7;">AWS UK (London) + Azure · NVIDIA T4/A10G GPU clusters · Kubernetes (EKS) orchestration · 500 roofs/month current capacity · 99.8% uptime</div>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(11,61,107,0.14);border-radius:14px;padding:22px;">
+            <div style="font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:10px;">AI & ML Stack</div>
+            <div style="font-size:13px;color:var(--text-mid);line-height:1.7;">PyTorch · TensorFlow · DenseNet/Xception thermal models · MLflow versioning · TensorRT edge deployment · Sub-5 min processing per roof</div>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(11,61,107,0.14);border-radius:14px;padding:22px;">
+            <div style="font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:10px;">Data Engineering</div>
+            <div style="font-size:13px;color:var(--text-mid);line-height:1.7;">RealityCapture API · OpenDroneMap · Label Studio · CVAT annotation · Custom radiometric calibration · GAN-based synthetic failure data</div>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(11,61,107,0.14);border-radius:14px;padding:22px;">
+            <div style="font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:10px;">Security & Compliance</div>
+            <div style="font-size:13px;color:var(--text-mid);line-height:1.7;">ISO/IEC 27001 · Cyber Essentials Plus · GDPR "Privacy by Design" · AES-256 encryption · AWS CloudTrail audit logs · ICO Data Controller registered</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end process -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : ABOUT
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <section class="about-section" style="padding-top:clamp(60px,8vw,96px);">
+    <div class="container">
+
+      <div class="about-grid">
+        <div>
+          <div class="label-tag">About TheRoofTwin AI</div>
+          <div class="about-content">
+            <h2>Built From the Rooftop Up  By a Roofer Who Became a Technologist.</h2>
+            <div class="section-divider divider-blue"></div>
+            <p>TheRoofTwin AI was conceptualised to solve the systemic "fail-then-fix" crisis in the UK roofing trade  a sector characterised by high callback rates and manual inefficiency. Recognising the gap between high-level safety legislation and front-line data capture, the founding team developed a vision for a multi-modal diagnostic bridge.</p>
+            <p>Unlike generic drone surveying or simple photo-tagging tools, TheRoofTwin AI functions as an "MRI for buildings," reconciling multi-modal data streams with sub-millimetre precision. The system operates via standard enterprise drones or smartphone cameras, utilising Edge AI processing for on-site diagnostics in low-connectivity environments.</p>
+            <p>The platform has since evolved into a full-stack spatial intelligence tool, integrating photogrammetry with thermal analytics to provide a scientific baseline for building health  and is the only secure, auditable, and compliance-ready standard for the UK's aging building stock.</p>
+            <div class="about-pills">
+              <span class="about-pill">TRL-7 Validated</span>
+              <span class="about-pill">Building Safety Act 2022</span>
+              <span class="about-pill">GDPR Compliant</span>
+              <span class="about-pill">ISO 27001 Ready</span>
+              <span class="about-pill">UK Proprietary IP</span>
+              <span class="about-pill">Net Zero Aligned</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="about-img-block">
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&auto=format&fit=crop&q=80" alt="Building Safety Technology">
+          </div>
+        </div>
+      </div>
+
+      <!-- FOUNDER -->
+      <div style="margin-top:72px;">
+        <div class="label-tag">Founding Team</div>
+        <h2 class="section-h2 dark" style="font-size:clamp(24px,2.5vw,38px);margin-bottom:40px;">Founder & CEO</h2>
+        <div style="background:#fff;border:1px solid rgba(11,61,107,0.14);border-radius:20px;padding:40px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start;max-width:800px;">
+          <div style="width:100px;height:100px;border-radius:50%;overflow:hidden;flex-shrink:0;border:3px solid rgba(11,61,107,0.2);">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80" alt="Sandeep Brar" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div>
+            <h3 style="font-family:var(--display);font-size:22px;font-weight:800;color:var(--text-dark);margin-bottom:4px;">Sandeep Brar</h3>
+            <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:16px;">Founder & CEO</div>
+            <p style="font-size:15px;color:var(--text-mid);line-height:1.8;margin-bottom:14px;">Sandeep brings a unique "founder-market fit" to TheRoofTwin AI, combining frontline operational experience in the UK roofing industry with advanced business management education. Having spent two years in the roofing construction sector  running both independent jobs and managing All Guard Roofing Limited  he has firsthand understanding of the quality control failures and "callback" crises that plague the trade.</p>
+            <p style="font-size:15px;color:var(--text-mid);line-height:1.8;">His MA in Business Management from Bath Spa University provides the strategic framework needed to scale a PropTech venture in the UK's complex regulatory environment. Brar directs the "Reasoning Engine" logic, ensuring the AI mimics the decision-making of a 20-year veteran surveyor.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISION & MISSION -->
+      <div style="margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div style="background:linear-gradient(135deg,var(--blue),var(--blue-dark));border-radius:18px;padding:36px;color:#fff;">
+          <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:12px;">Vision</div>
+          <h3 style="font-family:var(--display);font-size:20px;font-weight:800;line-height:1.4;margin-bottom:14px;">To make every building envelope a managed digital asset, ensuring structural safety and thermal efficiency for all through predictive intelligence.</h3>
+        </div>
+        <div style="background:#fff;border:1px solid rgba(11,61,107,0.15);border-radius:18px;padding:36px;">
+          <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:12px;">Mission</div>
+          <h3 style="font-family:var(--display);font-size:18px;font-weight:700;line-height:1.5;color:var(--text-dark);">To pioneer a secure, scalable structural diagnostic platform that empowers property managers to achieve data-driven compliance and Net Zero standards  transforming building maintenance from a reactive crisis into a predictive science.</h3>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div><!-- end about -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : MARKET
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-market">
+  <section class="market-section" style="padding-top:clamp(60px,8vw,96px);">
+    <div class="container">
+      <div class="label-tag">Market Analysis</div>
+      <h2 class="section-h2 dark">A £101.5M Addressable Market <br>Driven by Mandatory Legislation.</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark market-intro">
+        The UK PropTech and digital construction diagnostics market is growing at a CAGR of 6.5%, with structural safety becoming a top-tier investment priority due to climate volatility and regulatory pressure. TheRoofTwin AI directly addresses this demand across five high-value sectors, backed by the legislative tailwind of the Building Safety Act 2022.
+      </p>
+
+      <div class="market-chart-grid">
+        <div class="chart-block">
+          <div class="chart-title">UK TAM by Sector (£ Millions Annually)</div>
+          <div class="chart-wrap"><canvas id="chartSector"></canvas></div>
+        </div>
+        <div class="chart-block">
+          <div class="chart-title">Key Industry Problems (% Unresolved)</div>
+          <div class="chart-wrap"><canvas id="chartRootCause"></canvas></div>
+        </div>
+        <div class="chart-block">
+          <div class="chart-title">Competitive Capability Radar</div>
+          <div class="chart-wrap"><canvas id="chartRadar"></canvas></div>
+        </div>
+        <div class="chart-block">
+          <div class="chart-title">UK PropTech Market Growth & Adoption</div>
+          <div class="chart-wrap"><canvas id="chartGrowth"></canvas></div>
+        </div>
+      </div>
+
+      <!-- TAM TABLE -->
+      <div style="margin-top:48px;background:#fff;border:1px solid rgba(11,61,107,0.14);border-radius:18px;overflow:hidden;">
+        <div style="padding:24px 28px;border-bottom:1px solid rgba(11,61,107,0.08);">
+          <div style="font-family:var(--display);font-size:18px;font-weight:700;color:var(--text-dark);">Customer Size & Total Addressable Market</div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
+            <thead>
+              <tr style="background:rgba(11,61,107,0.05);">
+                <th style="padding:14px 20px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);">Sector</th>
+                <th style="padding:14px 20px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);">Target Customers</th>
+                <th style="padding:14px 20px;text-align:right;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);">Avg Yearly Spend</th>
+                <th style="padding:14px 20px;text-align:right;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);">TAM</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid rgba(11,61,107,0.06);">
+                <td style="padding:14px 20px;font-weight:600;color:var(--text-dark);">Social Housing & Councils</td>
+                <td style="padding:14px 20px;color:var(--text-muted);">1,600 Associations & Local Authorities</td>
+                <td style="padding:14px 20px;text-align:right;font-family:var(--mono);font-weight:700;color:var(--blue-dark);">£9,000</td>
+                <td style="padding:14px 20px;text-align:right;font-family:var(--mono);font-weight:700;color:var(--blue);">£14.4M</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(11,61,107,0.06);background:rgba(11,61,107,0.02);">
+                <td style="padding:14px 20px;font-weight:600;color:var(--text-dark);">Commercial Real Estate</td>
+                <td style="padding:14px 20px;color:var(--text-muted);">20,000 Portfolio Managers & REITs</td>
+                <td style="padding:14px 20px;text-align:right;font-family:var(--mono);font-weight:700;color:var(--blue-dark);">£2,000</td>
+                <td style="padding:14px 20px;text-align:right;font-family:var(--mono);font-weight:700;color:var(--blue);">£40.0M</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(11,61,107,0.06);">
+                <td style="padding:14px 20px;font-weight:600;color:var(--text-dark);">Insurance & Loss Adjusters</td>
+                <td style="padding:14px 20px;color:var(--text-muted);">500 Firms & Adjusting Agencies</td>
+                <td style="padding:14px 20px;text-align:right;font-family:var(--mono);font-weight:700;color:var(--blue-dark);">£15,000</td>
+                <td style="padding:14px 20px;text-align:right;font-family:var(--mono);font-weight:700;color:var(--blue);">£7.5M</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(11,61,107,0.06);background:rgba(11,61,107,0.02);">
+                <td style="padding:14px 20px;font-weight:600;color:var(--text-dark);">Surveying & Engineering</td>
+                <td style="padding:14px 20px;color:var(--text-muted);">10,000 RICS Practices & Consultancies</td>
+                <td style="padding:14px 20px;text-align:right;font-family:var(--mono);font-weight:700;color:var(--blue-dark);">£3,000</td>
+                <td style="padding:14px 20px;text-align:right;font-family:var(--mono);font-weight:700;color:var(--blue);">£30.0M</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(11,61,107,0.06);">
+                <td style="padding:14px 20px;font-weight:600;color:var(--text-dark);">Roofing Contractors</td>
+                <td style="padding:14px 20px;color:var(--text-muted);">8,000 NFRC Members & Tier 1/2 Firms</td>
+                <td style="padding:14px 20px;text-align:right;font-family:var(--mono);font-weight:700;color:var(--blue-dark);">£1,200</td>
+                <td style="padding:14px 20px;text-align:right;font-family:var(--mono);font-weight:700;color:var(--blue);">£9.6M</td>
+              </tr>
+              <tr style="background:rgba(11,61,107,0.06);">
+                <td style="padding:16px 20px;font-family:var(--display);font-weight:800;color:var(--blue-dark);">Total Addressable Market</td>
+                <td style="padding:16px 20px;color:var(--text-muted);"></td>
+                <td style="padding:16px 20px;text-align:right;"></td>
+                <td style="padding:16px 20px;text-align:right;font-family:var(--display);font-size:18px;font-weight:800;color:var(--blue);">£101.5M</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end market -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : PRICING
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-pricing">
+  <section class="pricing-section" style="padding-top:clamp(60px,8vw,96px);">
+    <div class="container">
+      <div class="label-tag">Pricing & Plans</div>
+      <h2 class="section-h2 dark">Transparent SaaS Pricing  Replacing<br>£5,000 Surveys with £249/Month Intelligence.</h2>
+      <div class="section-divider divider-blue"></div>
+      <p class="para-dark" style="max-width:760px;margin-bottom:0;">
+        TheRoofTwin AI reduces the cost-per-roof by up to 70% compared to traditional scaffolding-based manual surveys. Every plan includes the "Golden Thread" ledger and "Pass/Fail" certification  satisfying Building Safety Act 2022 requirements without purchasing separate compliance software.
+      </p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-plan">Basic Portfolio</div>
+          <div class="price-num"><sub>£</sub>249<sub style="font-size:13px;">/mo</sub></div>
+          <div class="price-desc">Digital Twin mapping and risk scoring for up to 50 assets. Targeted at small surveyors and independent property managers.</div>
+          <ul class="price-features">
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Up to 50 assets monitored</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>3D Digital Twin creation</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Asset Health Score dashboard</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Standard risk scoring</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Basic Golden Thread ledger</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>iOS / Android edge capture apps</li>
+          </ul>
+          <button class="btn-secondary" style="width:100%;justify-content:center;" onclick="showPage('contact')">Get Started</button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="price-feat-badge">Most Popular</div>
+          <div class="price-plan">Professional Portfolio</div>
+          <div class="price-num"><sub>£</sub>749<sub style="font-size:13px;">/mo</sub></div>
+          <div class="price-desc">Full "Golden Thread" compliance tools, API access, and thermal-visual reconciliation for up to 250 assets. Ideal for Housing Associations.</div>
+          <ul class="price-features">
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Up to 250 assets monitored</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Full thermal-visual reconciliation</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Complete Golden Thread compliance</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>API access for HMS integration</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Pass/Fail workmanship certification</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Predictive Repair Recurrence (PRR)</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>BSR-aligned data exports</li>
+          </ul>
+          <button class="btn-primary" style="width:100%;justify-content:center;" onclick="showPage('contact')">Start Professional →</button>
+        </div>
+
+        <div class="price-card">
+          <div class="price-plan">Enterprise</div>
+          <div class="price-num"><sub>£</sub>1,500<sub style="font-size:13px;">/mo avg</sub></div>
+          <div class="price-desc">Full-scale portfolio management, unlimited API integrations, 24/7 priority support, and bespoke modules for large REITs and government bodies.</div>
+          <ul class="price-features">
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Unlimited assets</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Unlimited API integrations</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>White-label options</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>24/7 priority support</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Bespoke workmanship modules</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Insurance Claim API access</li>
+            <li><span class="price-check"><i class="fas fa-check"></i></span>Custom SLA & compliance reports</li>
+          </ul>
+          <button class="btn-secondary" style="width:100%;justify-content:center;" onclick="showPage('contact')">Contact Sales</button>
+        </div>
+      </div>
+
+      <!-- ADD-ONS -->
+      <div style="margin-top:48px;">
+        <h3 style="font-family:var(--display);font-size:22px;font-weight:700;color:var(--text-dark);margin-bottom:24px;">Sector Intelligence Add-Ons</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+          <div style="background:#fff;border:1px solid rgba(11,61,107,0.14);border-radius:14px;padding:22px;">
+            <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--blue-dim);margin-bottom:8px;">SOCIAL HOUSING MODULE</div>
+            <div style="font-family:var(--display);font-size:22px;font-weight:800;color:var(--blue-dark);margin-bottom:6px;">£599<span style="font-size:14px;font-weight:600;">/yr</span></div>
+            <div style="font-size:13px;color:var(--text-muted);">Resident safety metrics and long-term CAPEX forecasting</div>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(11,61,107,0.14);border-radius:14px;padding:22px;">
+            <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--blue-dim);margin-bottom:8px;">COMMERCIAL MODULE</div>
+            <div style="font-family:var(--display);font-size:22px;font-weight:800;color:var(--blue-dark);margin-bottom:6px;">£699<span style="font-size:14px;font-weight:600;">/yr</span></div>
+            <div style="font-size:13px;color:var(--text-muted);">Large flat-roof diagnostics and solar-panel compatibility assessments</div>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(11,61,107,0.14);border-radius:14px;padding:22px;">
+            <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--blue-dim);margin-bottom:8px;">INSURANCE CLAIM MODULE</div>
+            <div style="font-family:var(--display);font-size:22px;font-weight:800;color:var(--blue-dark);margin-bottom:6px;">£499<span style="font-size:14px;font-weight:600;">/yr</span></div>
+            <div style="font-size:13px;color:var(--text-muted);">Forensic "Pre-vs-Post" storm damage analysis to expedite payouts</div>
+          </div>
+          <div style="background:#fff;border:1px solid rgba(11,61,107,0.14);border-radius:14px;padding:22px;">
+            <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--blue-dim);margin-bottom:8px;">SURVEYOR KIT HARDWARE</div>
+            <div style="font-family:var(--display);font-size:22px;font-weight:800;color:var(--blue-dark);margin-bottom:6px;">£4,800<span style="font-size:14px;font-weight:600;"> +VAT</span></div>
+            <div style="font-size:13px;color:var(--text-muted);">4K/Thermal drone kit + calibration targets + 1-yr Professional subscription</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end pricing -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : FAQ
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-faq">
+  <section class="faq-section" style="padding-top:clamp(60px,8vw,96px);">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:0;">
+        <div class="label-tag" style="justify-content:center;">Frequently Asked Questions</div>
+        <h2 class="section-h2 dark">Everything You Need to Know About<br>TheRoofTwin AI Platform.</h2>
+        <div class="section-divider divider-blue divider-center"></div>
+      </div>
+
+      <div class="faq-wrap">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            What is a "Digital Twin" for a roof, and how is it different from a drone photo survey?
+            <span class="faq-arr"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-a">A drone photo survey gives you images  data without insight. A TheRoofTwin AI Digital Twin is a geo-referenced, machine-readable 3D model of your entire roof, where every element (tiles, flashings, valleys, penetrations) is mapped with millimetre-accurate coordinates. Critically, our system applies a "reasoning engine" to this data, cross-referencing visual imagery with thermal signatures to find hidden moisture, predict failure recurrence, and generate a legally defensible certification  not just a PDF photo report.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            How does TheRoofTwin AI help with Building Safety Act 2022 compliance?
+            <span class="faq-arr"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-a">The Building Safety Act 2022 requires "Accountable Persons" managing Higher-Risk Buildings to maintain a "Golden Thread" of information  an immutable, traceable digital record of building safety. TheRoofTwin AI is architecturally designed to fulfil this mandate. Every inspection, repair verification, and risk assessment is automatically recorded in our GDPR-compliant immutable ledger, aligned with Building Safety Alliance 2025 guidance on standardised safety documentation. We remove the administrative burden and legal risk simultaneously.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            What is the "94% accuracy" claim in moisture detection?
+            <span class="faq-arr"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-a">Our TRL-7 prototype has been tested in both simulated and live environments including multi-story residential blocks and industrial units. When visual (RGB) and thermal data are reconciled by our Cross-Modal Contradiction Detection engine, the system achieves 94% accuracy in identifying sub-surface moisture saturation  moisture trapped under apparently intact membranes that the human eye and standard cameras completely miss. This is validated against physical "borehole" destructive testing as the ground truth.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            Do I need specialist drone hardware to use the platform?
+            <span class="faq-arr"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-a">No  our AI models run on standard enterprise drones (e.g., DJI Enterprise, Parrot) and field tablets, avoiding proprietary hardware bottlenecks. For basic inspections, even smartphone cameras can be used. For full thermal-visual reconciliation (the highest accuracy tier), we recommend our pre-configured "Surveyor Kit" (£4,800 +VAT), which includes a 4K/Thermal-enabled hardware kit, calibration targets, and a 1-year Professional Tier subscription. We also offer kit hire arrangements for Housing Associations.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            How does the Predictive Repair Recurrence (PRR) engine work?
+            <span class="faq-arr"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-a">The PRR algorithm forecasts the probability of a repair failing through a three-way correlation: (1) historical UK "callback" data  repairs that failed within 12–24 months and the root causes, (2) local environmental stress  wind-driven rain patterns, UV exposure cycles, and coastal salt exposure specific to the property's postcode, and (3) material age  degradation curves calibrated for UK-specific materials like slate, clay, GRP, and bitumen. The result is a zone-level risk score that tells you when and where a previous repair is likely to fail again.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            How does the platform support Net Zero and EPC targets?
+            <span class="faq-arr"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-a">TheRoofTwin AI's thermal module quantifies heat loss through the roof envelope, providing the precise data landlords need to secure EPC "C" ratings  mandatory for social housing by 2030. Solar-Ready Diagnostics assess a roof's structural capacity and thermal profile for retrofitting solar arrays before installation. Retrofit Verification then confirms that newly installed insulation meets specified thermal performance, preventing "performance gaps" that undermine green retrofitting investments.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFAQ(this)">
+            What is the revenue model and how quickly can the business scale?
+            <span class="faq-arr"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-a">TheRoofTwin AI follows a high-margin B2B SaaS model projected to reach £3.09 million in revenue by Year 5, with gross margins exceeding 98.9%. Due to a lean, scalable cost structure, the platform is designed to reach break-even within the first year of operation. The cloud-native architecture allows a 100% capacity increase in compute resources within 48 hours to handle seasonal survey surges. To achieve £1 million in ARR, approximately 151 active institutional clients are required  a realistic target given 1,600 Housing Associations alone represent the primary initial segment.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end faq -->
+
+
+<!-- ═══════════════════════════════════════════
+     PAGE : CONTACT
+═══════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <section class="contact-section" style="padding-top:clamp(60px,8vw,96px);">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="label-tag">Get In Touch</div>
+          <div class="contact-info">
+            <h2>Book a Platform Demo or Launch a Pilot Programme.</h2>
+            <div class="section-divider divider-blue"></div>
+            <p>Whether you manage a social housing portfolio, a commercial REIT, or are a loss adjuster seeking faster claim verification  we'll show you how TheRoofTwin AI turns your roof data into a managed digital asset with full Building Safety Act compliance.</p>
+            <div class="contact-details">
+              <div class="contact-detail">
+                <div class="contact-icon"><i class="fas fa-user"></i></div>
+                <div class="contact-detail-text">
+                  <strong>Sandeep Brar</strong>
+                  <span>Founder & CEO · TheRoofTwin AI</span>
+                </div>
+              </div>
+              <div class="contact-detail">
+                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div class="contact-detail-text">
+                  <strong>United Kingdom</strong>
+                  <span>Serving UK Housing Associations, REITs & Insurers Nationally</span>
+                </div>
+              </div>
+              <div class="contact-detail">
+                <div class="contact-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="contact-detail-text">
+                  <strong>UK GDPR Compliant · ICO Registered</strong>
+                  <span>ISO/IEC 27001 · Cyber Essentials Plus · Building Safety Act Ready</span>
+                </div>
+              </div>
+              <div class="contact-detail">
+                <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                <div class="contact-detail-text">
+                  <strong>Response within 24 hours</strong>
+                  <span>Free Pilot Programme available for qualifying Housing Associations</span>
+                </div>
+              </div>
+            </div>
+            <!-- PILOT PROGRAMME BOX -->
+            <div style="margin-top:28px;background:linear-gradient(135deg,rgba(11,61,107,0.06),rgba(58,155,213,0.1));border:1px solid rgba(11,61,107,0.2);border-radius:14px;padding:22px;">
+              <div style="font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue-dim);margin-bottom:8px;">🏗 Pilot Programme</div>
+              <p style="font-size:14px;color:var(--text-mid);line-height:1.7;">Our "Lighthouse" pilot provides free diagnostic scanning for your first property portfolio, generating the ROI evidence and Building Safety Act audit trail needed to justify a full deployment. Qualifying organisations include UK Housing Associations managing 500+ units and commercial property managers with 50+ assets.</p>
+            </div>
+          </div>
+        </div>
+
+       <form class="contact-form"
+      action="https://api.web3forms.com/submit"
+      method="POST">
+
+  <!-- Web3Forms Access Key -->
+  <input type="hidden"
+         name="access_key"
+         value="4d270757-0051-4e74-a70c-c1a6fc5a6921">
+
+  <h3 style="font-family:var(--display);font-size:20px;font-weight:700;color:var(--text-dark);margin-bottom:24px;">
+    Request a Demo or Pilot
+  </h3>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>First Name</label>
+      <input type="text"
+             name="first_name"
+             placeholder="Sandeep"
+             required>
+    </div>
+
+    <div class="form-group">
+      <label>Last Name</label>
+      <input type="text"
+             name="last_name"
+             placeholder="Brar"
+             required>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Organisation</label>
+    <input type="text"
+           name="organisation"
+           placeholder="Housing Association / REIT / Insurance Firm">
+  </div>
+
+  <div class="form-group">
+    <label>Email Address</label>
+    <input type="email"
+           name="email"
+           placeholder="name@organisation.co.uk"
+           required>
+  </div>
+
+  <div class="form-group">
+    <label>I Am A…</label>
+    <select name="sector">
+      <option>Select your sector</option>
+      <option>Housing Association / Local Council</option>
+      <option>Commercial REIT / Property Manager</option>
+      <option>Property Insurer / Loss Adjuster</option>
+      <option>RICS Chartered Surveyor</option>
+      <option>Roofing Contractor (NFRC Member)</option>
+      <option>NHS Trust / Public Sector</option>
+      <option>Other</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Number of Properties / Assets</label>
+    <select name="portfolio_size">
+      <option>Select portfolio size</option>
+      <option>Under 50 assets</option>
+      <option>50–250 assets</option>
+      <option>250–1,000 assets</option>
+      <option>1,000–5,000 assets</option>
+      <option>5,000+ assets</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Message / Requirements</label>
+    <textarea name="message"
+              placeholder="Tell us about your current roof inspection process, compliance requirements, or specific challenges you're facing with the Building Safety Act…"
+              required></textarea>
+  </div>
+
+  <!-- Optional Subject -->
+  <input type="hidden"
+         name="subject"
+         value="New Demo Request - TheRoofTwin AI">
+
+  <!-- Optional Redirect -->
+  <!--
+  <input type="hidden"
+         name="redirect"
+         value="https://yourwebsite.com/thank-you.html">
+  -->
+
+  <button type="submit"
+          class="btn-primary"
+          style="width:100%;justify-content:center;padding:15px;">
+    Send Request →
+  </button>
+
+  <p style="font-size:11px;color:var(--text-light);margin-top:14px;font-family:var(--mono);text-align:center;">
+    CONFIDENTIAL · UK GDPR Compliant · ICO Registered Data Controller
+  </p>
+
+</form>
+    </div>
+  </section>
+</div><!-- end contact -->
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER (Global)
+═══════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">
+          TheRoofTwin AI
+        </div>
+
+        <div class="footer-tagline">
+          Digital Twins. Smarter Roofs. Stronger Decisions.<br>
+          The UK's first AI-powered structural diagnostic platform built for the Building Safety Act 2022.
+        </div>
+
+        <div class="footer-badges">
+          <span class="footer-badge">TRL-7 Validated</span>
+          <span class="footer-badge">BSA 2022 Ready</span>
+          <span class="footer-badge">Net Zero Aligned</span>
+          <span class="footer-badge">GDPR Compliant</span>
+          <span class="footer-badge">ISO 27001</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <div class="footer-col">
+          <a onclick="showPage('platform')">Multi-Modal Digital Twin Creation</a>
+          <a onclick="showPage('platform')">Cross-Modal Contradiction Detection</a>
+          <a onclick="showPage('platform')">Predictive Repair Recurrence (PRR)</a>
+          <a onclick="showPage('platform')">Automated Workmanship Certification</a>
+          <a onclick="showPage('platform')">Golden Thread Compliance Module</a>
+          <a onclick="showPage('platform')">B2B Integration API</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-col">
+          <a onclick="showPage('about')">About TheRoofTwin AI</a>
+          <a onclick="showPage('about')">Sandeep Brar · Founder & CEO</a>
+          <a onclick="showPage('process')">How It Works</a>
+          <a onclick="showPage('faq')">FAQ</a>
+          <a onclick="showPage('market')">Market Analysis</a>
+          <a onclick="showPage('pricing')">Pricing & Plans</a>
+          <a onclick="showPage('contact')">Request a Demo</a>
+          <a onclick="showPage('contact')">Pilot Programme</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Solutions</div>
+        <div class="footer-col">
+          <a onclick="showPage('platform')">UK Housing Associations</a>
+          <a onclick="showPage('platform')">Commercial REITs & Property Managers</a>
+          <a onclick="showPage('platform')">Property Insurers & Loss Adjusters</a>
+          <a onclick="showPage('platform')">RICS Chartered Surveyors</a>
+          <a onclick="showPage('pricing')">Basic · £249/mo</a>
+          <a onclick="showPage('pricing')">Professional · £749/mo</a>
+          <a onclick="showPage('pricing')">Enterprise · £1,500/mo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <p>
+        © 2026 <span>TheRoofTwin AI</span> · United Kingdom · UK GDPR Compliant · by Sandeep Brar · Founder & CEO
+      </p>
+
+      <div class="footer-bottom-links">
+        <a onclick="showPage('contact')">Privacy Policy</a>
+        <a onclick="showPage('contact')">Terms of Service</a>
+        <a onclick="showPage('contact')">Confidential Business Plan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+/* ─── PAGE NAV ───────────────────────────────── */
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  const pg=document.getElementById('page-'+name);
+  if(pg){pg.classList.add('active');}
+  const btn=document.getElementById('nav-'+name);
+  if(btn){btn.classList.add('active');}
+  window.scrollTo({top:0,behavior:'instant'});
+  if(name==='market'&&!window.marketChartsLoaded){initMarketCharts();window.marketChartsLoaded=true;}
+}
+
+function toggleCard(btn){
+  const card=btn.closest('.platform-card');
+  card.classList.toggle('open');
+  btn.innerHTML=card.classList.contains('open')?'Show Less':'Learn More';
+}
+
+function toggleFAQ(el){el.parentElement.classList.toggle('open');}
+
+function closeMobile(){
+  document.getElementById('mobileNav').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+document.getElementById('hamburger').addEventListener('click',function(){
+  this.classList.toggle('open');
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+
+/* ─── CHART THEME (Steel Blue Palette) ───────── */
+const BLU='rgba(11,61,107,1)';
+const BLU2='rgba(11,61,107,0.7)';
+const BLU3='rgba(11,61,107,0.35)';
+const LBLU='rgba(58,155,213,0.85)';
+const LBLU2='rgba(200,230,247,0.8)';
+const GRID='rgba(11,61,107,0.08)';
+const MUTED='rgba(30,58,82,0.8)';
+
+Chart.defaults.font.family="'IBM Plex Mono', monospace";
+Chart.defaults.font.size=11;
+Chart.defaults.color=MUTED;
+
+/* ─── MARKET CHARTS ──────────────────────────── */
+function initMarketCharts(){
+  // UK TAM by Sector
+  new Chart(document.getElementById('chartSector').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['Social Housing & Councils','Commercial Real Estate','Insurance & Loss Adjusters','Surveying & Engineering','Roofing Contractors'],
+      datasets:[{
+        label:'TAM (£ Millions)',
+        data:[14.4,40.0,7.5,30.0,9.6],
+        backgroundColor:[BLU,BLU2,BLU3,LBLU,LBLU2],
+        borderRadius:6,barPercentage:0.6
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:MUTED,font:{size:9}}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>'£'+v+'M'}}}}
+  });
+
+  // Industry Problems Doughnut
+  new Chart(document.getElementById('chartRootCause').getContext('2d'),{
+    type:'doughnut',
+    data:{
+      labels:['Reactive Maintenance Only (89%)','Hidden Defect Gap Unresolved (76%)','No Auditable Workmanship QA (91%)','No Golden Thread Compliance (84%)','No Climate-Adaptive Risk (95%)'],
+      datasets:[{
+        data:[89,76,91,84,95],
+        backgroundColor:[BLU,BLU2,BLU3,LBLU,LBLU2],
+        borderColor:['rgba(11,61,107,0.9)','rgba(11,61,107,0.7)','rgba(11,61,107,0.4)','rgba(58,155,213,0.8)','rgba(200,230,247,0.8)'],
+        borderWidth:1.5
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:10,font:{size:10}}}}}
+  });
+
+  // Competitive Radar
+  new Chart(document.getElementById('chartRadar').getContext('2d'),{
+    type:'radar',
+    data:{
+      labels:['Thermal-Visual Reasoning','Golden Thread Compliance','Predictive Repair Intelligence','Workmanship Certification','UK Regulatory Alignment','Edge AI Processing'],
+      datasets:[
+        {label:'TheRoofTwin AI',data:[5,5,5,5,5,5],backgroundColor:'rgba(11,61,107,0.1)',borderColor:BLU,borderWidth:2,pointBackgroundColor:BLU},
+        {label:'DroneDeploy (Generic Mapping)',data:[2,1,1,1,1,2],backgroundColor:'rgba(58,155,213,0.06)',borderColor:LBLU,borderWidth:1.5,pointBackgroundColor:LBLU},
+        {label:'EagleView (Measurement Only)',data:[1,1,2,1,1,1],backgroundColor:'rgba(58,155,213,0.05)',borderColor:'rgba(58,155,213,0.5)',borderWidth:1.5,pointBackgroundColor:'rgba(58,155,213,0.5)'},
+        {label:'Manual Surveyors',data:[1,1,1,1,2,1],backgroundColor:'rgba(30,58,82,0.05)',borderColor:'rgba(30,58,82,0.4)',borderWidth:1.5,pointBackgroundColor:'rgba(30,58,82,0.4)'},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:14,font:{size:10}}}},scales:{r:{backgroundColor:'rgba(11,61,107,0.01)',grid:{color:GRID},pointLabels:{color:MUTED,font:{size:10}},ticks:{display:false},min:0,max:5}}}
+  });
+
+  // Market Growth
+  new Chart(document.getElementById('chartGrowth').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:['2022','2023','2024','2025','2026','2027','2028','2030'],
+      datasets:[
+        {label:'UK PropTech Market CAGR 6.5% (£B)',data:[6,7,8,9.5,11,13,15,20],backgroundColor:BLU2,borderRadius:5,barPercentage:0.55},
+        {type:'line',label:'Digital Twin Construction Adoption %',data:[null,3,7,12,22,36,52,74],borderColor:LBLU,borderWidth:2,yAxisID:'y2',tension:0.4,pointBackgroundColor:LBLU,fill:false}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{color:MUTED,boxWidth:10,padding:12,font:{size:10}}}},scales:{x:{grid:{color:GRID},ticks:{color:MUTED}},y:{grid:{color:GRID},ticks:{color:MUTED,callback:v=>'£'+v+'B'}},y2:{position:'right',grid:{display:false},ticks:{color:MUTED,callback:v=>v+'%'}}}}
+  });
+}
+</script>
+</body>
+</html>
